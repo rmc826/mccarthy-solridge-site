@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>McCarthy Solridge | Commercial Strategy & GTM Advisory</title>
+<meta name="description" content="McCarthy Solridge helps PE-backed, venture-stage, and enterprise organizations build commercial infrastructure that drives measurable P&L outcomes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1419;
+    --warm: #1a1612;
+    --cream: #f8f6f1;
+    --stone: #e8e4dd;
+    --mid: #9a9488;
+    --accent: #8b6914;
+    --accent-light: #b8942a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    font-size: 17px;
+    line-height: 1.7;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ═══════════ NAV ═══════════ */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(248, 246, 241, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-links { display: flex; gap: 36px; }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ═══════════ HERO ═══════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,105,20,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 900px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.3s;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 32px;
+    display: inline-block;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 4px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 36px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    color: var(--mid);
+    max-width: 680px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 40px;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 16px 40px;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  /* ═══════════ SECTIONS COMMON ═══════════ */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .section-intro {
+    font-size: 18px;
+    color: var(--mid);
+    max-width: 640px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ═══════════ PRACTICE ═══════════ */
+  .practice { background: var(--warm); color: var(--cream); }
+  .practice .section-label { color: var(--accent-light); }
+  .practice .section-title { color: var(--cream); }
+  .practice .section-intro { color: rgba(248,246,241,0.6); }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px;
+    margin-top: 64px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .practice-card {
+    padding: 48px 40px;
+    background: var(--warm);
+    transition: background 0.3s;
+  }
+
+  .practice-card:hover { background: rgba(255,255,255,0.03); }
+
+  .practice-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: rgba(184,148,42,0.25);
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .practice-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+
+  .practice-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(248,246,241,0.55);
+    font-weight: 300;
+  }
+
+  /* ═══════════ CASE STUDIES ═══════════ */
+  .cases { background: var(--cream); }
+
+  .cases-grid {
+    margin-top: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    padding: 56px 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    align-items: start;
+  }
+
+  .case:last-child { border-bottom: 1px solid rgba(0,0,0,0.08); }
+
+  .case-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    padding-top: 6px;
+  }
+
+  .case-body h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .case-body p {
+    color: var(--mid);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  .case-result {
+    font-weight: 500 !important;
+    color: var(--ink) !important;
+    font-size: 15px !important;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* ═══════════ ABOUT ═══════════ */
+  .about { background: var(--stone); }
+
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    margin-top: 64px;
+    align-items: start;
+  }
+
+  .about-sidebar {}
+
+  .about-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .about-title {
+    font-size: 14px;
+    color: var(--mid);
+    font-weight: 400;
+    margin-bottom: 32px;
+  }
+
+  .about-credentials {
+    list-style: none;
+    padding: 0;
+  }
+
+  .about-credentials li {
+    padding: 12px 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    font-size: 14px;
+    color: var(--mid);
+    font-weight: 400;
+  }
+
+  .about-credentials li:last-child { border-bottom: 1px solid rgba(0,0,0,0.08); }
+
+  .about-credentials span {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 14px;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-text p:first-child {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  /* ═══════════ CONTACT ═══════════ */
+  .contact {
+    background: var(--warm);
+    color: var(--cream);
+    text-align: center;
+    padding: 120px 60px;
+  }
+
+  .contact .section-title { color: var(--cream); }
+
+  .contact-sub {
+    font-size: 18px;
+    color: rgba(248,246,241,0.5);
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+
+  .contact-email {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    color: var(--accent-light);
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-block;
+    border-bottom: 1px solid transparent;
+  }
+
+  .contact-email:hover {
+    color: var(--cream);
+    border-bottom-color: var(--cream);
+  }
+
+  .contact-links {
+    margin-top: 48px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .contact-links a {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(248,246,241,0.4);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .contact-links a:hover { color: var(--cream); }
+
+  /* ═══════════ FOOTER ═══════════ */
+  footer {
+    background: var(--ink);
+    padding: 32px 60px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(248,246,241,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* ═══════════ ANIMATIONS ═══════════ */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ═══════════ RESPONSIVE ═══════════ */
+  @media (max-width: 900px) {
+    nav { padding: 16px 28px; }
+    .nav-links { gap: 24px; }
+    .nav-links a { font-size: 12px; letter-spacing: 1px; }
+    section { padding: 80px 28px; }
+    .hero { padding: 100px 28px 60px; }
+    .case { grid-template-columns: 1fr; gap: 12px; }
+    .about-content { grid-template-columns: 1fr; gap: 48px; }
+    .contact { padding: 80px 28px; }
+    footer { padding: 24px 28px; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-cta { flex-direction: column; }
+    .btn-primary, .btn-secondary { text-align: center; }
+    .practice-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">McCarthy Solridge</a>
+  <div class="nav-links">
+    <a href="#practice">Practice</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Commercial Strategy & GTM Advisory</div>
+    <h1>We build the commercial infrastructure that <em>changes the trajectory</em> of the business.</h1>
+    <p class="hero-sub">McCarthy Solridge partners with PE-backed, venture-stage, and enterprise organizations to design revenue models, stand up GTM operations, and convert complex account portfolios into long-term strategic value.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Start a Conversation</a>
+      <a href="#work" class="btn-secondary">View Our Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="practice" id="practice">
+  <div class="reveal">
+    <div class="section-label">Practice Areas</div>
+    <h2 class="section-title">Commercial strategy for organizations<br>at inflection points.</h2>
+    <p class="section-intro">We work with leadership teams navigating revenue model transitions, market entry, operational turnarounds, and enterprise account transformations.</p>
+  </div>
+  <div class="practice-grid reveal">
+    <div class="practice-card">
+      <div class="practice-number">01</div>
+      <h3>Revenue Model Design</h3>
+      <p>Transition from legacy pricing to scalable SaaS frameworks. We design contract structures, pilot-to-purchase models, and deal economics that create predictable recurring revenue and position the business for institutional exit or capital raise.</p>
+    </div>
+    <div class="practice-card">
+      <div class="practice-number">02</div>
+      <h3>GTM Architecture</h3>
+      <p>Build the go-to-market function from zero or restructure one that isn't producing. We define segmentation strategy, account planning frameworks, pipeline infrastructure, and the operating cadence that connects sales activity to board-level outcomes.</p>
+    </div>
+    <div class="practice-card">
+      <div class="practice-number">03</div>
+      <h3>Enterprise Account Transformation</h3>
+      <p>Turn at-risk enterprise relationships into expanding strategic partnerships. We establish cross-functional accountability frameworks, align stakeholders across matrixed organizations, and elevate commercial relationships to the C-suite level.</p>
+    </div>
+    <div class="practice-card">
+      <div class="practice-number">04</div>
+      <h3>Commercial Due Diligence Support</h3>
+      <p>Support PE and VC firms evaluating commercial viability of target investments or existing portfolio companies. We assess GTM infrastructure, revenue model sustainability, account concentration risk, and operational scalability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases" id="work">
+  <div class="reveal">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Outcomes that changed the<br>trajectory of the business.</h2>
+    <p class="section-intro">Representative engagements across PE-backed turnarounds, venture-stage commercial builds, and enterprise account transformations.</p>
+  </div>
+  <div class="cases-grid">
+    <div class="case reveal">
+      <div class="case-label">PE Turnaround</div>
+      <div class="case-body">
+        <h3>Revenue model transition for a PE-backed B2B segment</h3>
+        <p>A PE-backed company's B2B segment (~$5M, 25% of total revenue) had zero new logos, negative EBITDA, and a legacy evergreen contract model producing no recurring revenue. The PE-appointed turnaround leader needed a commercially viable model proved within 120 days.</p>
+        <p>Chartered a 36-month SaaS licensing framework, standardized contracts to eliminate legacy risk terms, and established ROI models adopted by the full sales team. Closed the first deal within 120 days and the segment's largest deal in over two years ($767K TCV).</p>
+        <p class="case-result">Added $1.2M in net-new bookings to the segment in Year 1. EBITDA shifted from negative to positive.</p>
+      </div>
+    </div>
+    <div class="case reveal">
+      <div class="case-label">Venture Stage</div>
+      <div class="case-body">
+        <h3>Commercial function build at a pre-Series B healthcare AI company</h3>
+        <p>A healthcare AI company approaching Series B had no functioning commercial operation after the VP of Sales departed. The CEO needed enterprise payer logos sourced, a GTM infrastructure stood up, and a payer strategy defined for the board, all within a 12-month window before the next raise.</p>
+        <p>Stepped into VP-level ownership of the commercial function, directing a cross-functional team of eight across product, marketing, and BD. Built the account planning framework, defined the payer segmentation strategy, and chartered an AI-powered POC that exceeded SLA thresholds.</p>
+        <p class="case-result">Grew the payer client portfolio 30% (9 to 12 logos). Contributed to ARR growth from ~$30M to $40M. Payer strategy adopted by the board for subsequent planning.</p>
+      </div>
+    </div>
+    <div class="case reveal">
+      <div class="case-label">Enterprise<br>Transformation</div>
+      <div class="case-body">
+        <h3>At-risk enterprise account portfolio stabilization and expansion</h3>
+        <p>A health plan data platform's largest accounts were at risk of churn within weeks. One account was 14 days from termination with a competitor actively piloting. Another was in an end-of-term RFP defense with misaligned stakeholders.</p>
+        <p>Established accountability frameworks across internal, client, and cross-functional teams. Directed the development of a custom analytics capability that became the centerpiece of the renewal strategy. Chartered a cross-functional data modernization initiative aligning senior leaders across product, engineering, and enterprise data strategy.</p>
+        <p class="case-result">Both accounts retained and expanding. One became a potential strategic investor. Awarded Customer Account of the Year. Analytics capability now being productized for company-wide deployment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Built on a decade of<br>operating experience.</h2>
+  </div>
+  <div class="about-content reveal">
+    <div class="about-sidebar">
+      <div class="about-name">Ryan Campbell</div>
+      <div class="about-title">Managing Partner</div>
+      <ul class="about-credentials">
+        <li>
+          <span>Education</span>
+          Executive MBA, UT Dallas
+        </li>
+        <li>
+          <span>Background</span>
+          B.S., Computer Information Systems
+        </li>
+        <li>
+          <span>Domains</span>
+          Healthcare Payer/Provider, Enterprise SaaS, IoT/Telematics
+        </li>
+        <li>
+          <span>Operating Experience</span>
+          H1, HiLabs, Derive Systems, PowerFleet
+        </li>
+      </ul>
+    </div>
+    <div class="about-text">
+      <p>Every engagement I've led has followed the same pattern: an executive puts me in charge of a commercial function that needs to be built, fixed, or scaled, and I make it work.</p>
+      <p>Before founding McCarthy Solridge, I spent a decade operating inside the companies I now advise. I've reported directly to CEOs, been recruited by PE-appointed turnaround leaders, and been selected by senior leadership teams to take ownership of revenue segments where the outcome mattered.</p>
+      <p>That operating background shapes how I work with clients. I don't deliver slide decks and leave. I embed in the business, mobilize the right people, build infrastructure that outlasts the engagement, and stay accountable to outcomes.</p>
+      <p>My focus is commercial strategy and GTM in healthcare, SaaS, and IoT environments, but the operating principles transfer. If an organization is at an inflection point and the commercial function needs to work differently, that's where I do my best work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="section-label" style="color: var(--accent-light);">Get in Touch</div>
+    <h2 class="section-title">Let's talk about what<br>you're building.</h2>
+    <p class="contact-sub">Whether you're evaluating a portfolio company, standing up a commercial function, or navigating an enterprise account transformation.</p>
+    <a href="mailto:ryan@mccarthysolridge.com" class="contact-email">ryan@mccarthysolridge.com</a>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/campbell-ryan/" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2026 McCarthy Solridge LLC. All rights reserved.
+</footer>
+
+<!-- SCROLL REVEAL -->
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
